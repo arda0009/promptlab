@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptLab — AI Prompt Mühendisliği, A/B Test &amp; Token Stüdyosu | ardakaya.tr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="pl-header">
+    <div class="pl-wrap pl-header-inner">
+      <a class="pl-brand" href="../">
+        <span class="pl-mark">PL</span>
+        <span>ardakaya.tr<strong>/promptlab</strong></span>
+      </a>
+      <div class="pl-actions">
+        <button id="pl-export-md" class="pl-btn">⬇ Rapor (.md)</button>
+        <a class="pl-btn" href="../#projeler">← Portfolyoya Dön</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pl-wrap pl-main">
+    <!-- Template Vault & API Key Bar -->
+    <section class="pl-bar-card">
+      <div class="pl-templates">
+        <span class="pl-lbl">ŞABLON KÜTÜPHANESİ:</span>
+        <button class="pl-chip active" data-tpl="data">📊 Veri Analisti</button>
+        <button class="pl-chip" data-tpl="code">🔍 Kod İnceleyici</button>
+        <button class="pl-chip" data-tpl="rag">📚 RAG Asistanı</button>
+        <button class="pl-chip" data-tpl="sql">🗄️ SQL Üretici</button>
+        <button class="pl-chip" data-tpl="inject">🛡️ Riskli Prompt</button>
+      </div>
+
+      <div class="pl-api-box">
+        <input id="pl-api-key" type="password" class="pl-input-sm" placeholder="İsteğe bağlı Gemini API Anahtarı (AIza...)" autocomplete="off" />
+        <button id="pl-save-key" class="pl-btn">Anahtarı Kaydet</button>
+        <span id="pl-key-status" class="pl-status">Simülasyon Modu</span>
+      </div>
+    </section>
+
+    <!-- Dual A vs B Editors & Quality Audits -->
+    <section class="pl-ab-grid">
+      <!-- Prompt A -->
+      <div class="pl-card">
+        <div class="pl-card-head">
+          <div>
+            <span class="pl-badge a">VARYASYON A • HAM / MEVCUT</span>
+            <h2>Prompt A</h2>
+          </div>
+          <div class="pl-score-pill" id="score-pill-a">0/100</div>
+        </div>
+        <textarea id="prompt-a" class="pl-editor" rows="7" spellcheck="false"></textarea>
+        <div class="pl-audit-row" id="audit-a"></div>
+      </div>
+
+      <!-- Prompt B -->
+      <div class="pl-card">
+        <div class="pl-card-head">
+          <div>
+            <span class="pl-badge b">VARYASYON B • OPTİMİZE EDİLMİŞ</span>
+            <h2>Prompt B</h2>
+          </div>
+          <div class="pl-head-right">
+            <button id="pl-auto-opt" class="pl-btn accent">⚡ A → B Otomatik Güçlendir</button>
+            <div class="pl-score-pill good" id="score-pill-b">0/100</div>
+          </div>
+        </div>
+        <textarea id="prompt-b" class="pl-editor" rows="7" spellcheck="false"></textarea>
+        <div class="pl-audit-row" id="audit-b"></div>
+      </div>
+    </section>
+
+    <!-- Model Pricing Comparison + Live A/B Test Runner -->
+    <section class="pl-bottom-grid">
+      <!-- Model Cost Matrix -->
+      <div class="pl-card">
+        <div class="pl-card-head">
+          <h2>Model Maliyet &amp; Token Tahmini</h2>
+          <span class="pl-mono-muted">Prompt B için 1.000 İstek</span>
+        </div>
+        <div id="pl-pricing-list" class="pl-pricing-list"></div>
+      </div>
+
+      <!-- Live Gemini A/B Runner -->
+      <div class="pl-card">
+        <div class="pl-card-head">
+          <h2>Canlı A/B Yanıt Karşılaştırıcı</h2>
+          <span class="pl-mono-muted" id="pl-run-mode-tag">Gemini 2.5 Flash / Simülatör</span>
+        </div>
+        <div class="pl-test-row">
+          <input id="pl-user-msg" class="pl-input" value="Stoktaki 245.000 TL laptop kaydı aykırı değer mi, nasıl işlemeliyim?" placeholder="Promptlara gönderilecek kullanıcı test sorusu..." />
+          <button id="pl-run-ab" class="pl-btn primary">▶ A vs B Test Et</button>
+        </div>
+        <div class="pl-results-split">
+          <div class="pl-res-box">
+            <div class="pl-res-head"><strong>Yanıt A</strong><span id="lat-a">—</span></div>
+            <div id="out-a" class="pl-res-body">Henüz çalıştırılmadı.</div>
+          </div>
+          <div class="pl-res-box">
+            <div class="pl-res-head"><strong>Yanıt B</strong><span id="lat-b">—</span></div>
+            <div id="out-b" class="pl-res-body">Henüz çalıştırılmadı.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
